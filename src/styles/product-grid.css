@@ -1,4 +1,4 @@
-/* Product card container */
+/* Product card */
 .product {
   width: 100%;
   max-width: 250px;
@@ -9,6 +9,11 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s;
+}
+
+.product-favorite {
+  background-color: #fff7d6;
 }
 
 /* Image container */
@@ -18,12 +23,10 @@
   overflow: hidden;
 }
 
-/* Actual image */
 .product-image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
 .product-name,
@@ -33,6 +36,8 @@
   margin: 0.5rem 1rem;
   font-size: 0.9rem;
 }
+
+/* Favorite button */
 .favorite {
   padding: 8px 12px;
   border: none;

@@ -10,6 +10,8 @@ export default function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectCategory, setSelectCategory] = useState("");
   const [sortPrice, setSortPrice] = useState("");
+
+  // ✅ Initialize favorites from localStorage immediately to avoid StrictMode overwrite issues
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem("favorites");
@@ -19,10 +21,12 @@ export default function App() {
     }
   });
 
+  // ✅ Persist favorites to localStorage whenever they change
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
 
+  // ✅ Fetch product list once on mount
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
       .then((response) => response.json())
@@ -36,6 +40,7 @@ export default function App() {
       });
   }, []);
 
+  // ✅ Filter products by search term and category
   const filteredProducts = products.filter((product) => {
     const matchedSearch = product.title
       .toLowerCase()
@@ -46,17 +51,19 @@ export default function App() {
     return matchedSearch && matchedFilter;
   });
 
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
-    );
-  };
-
+  // ✅ Sort products by selected price order
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     if (sortPrice === "lowToHigh") return a.price - b.price;
     if (sortPrice === "highToLow") return b.price - a.price;
     return 0;
   });
+
+  // ✅ Toggle favorite
+  const toggleFavorite = (id) => {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
+    );
+  };
 
   if (loading) return <p>Loading products...</p>;
 
