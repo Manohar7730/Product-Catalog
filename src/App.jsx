@@ -10,6 +10,9 @@ export default function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectCategory, setSelectCategory] = useState("");
   const [sortPrice, setSortPrice] = useState("");
+  const [favorites, setFavorites] = useState([]);
+
+  
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -34,6 +37,12 @@ export default function App() {
     return matchedSearch && matchedFilter;
   });
 
+  const toggleFavorite = (id) => {
+    setFavorites((prev) =>
+      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
+    );
+  };
+
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     if (sortPrice === "lowToHigh") return a.price - b.price;
     if (sortPrice === "highToLow") return b.price - a.price;
@@ -54,10 +63,15 @@ export default function App() {
       />
       <main>
         {sortedProducts.map((p) => (
-          <ProductGrid key={p.id} p={p} />
+          <ProductGrid
+            key={p.id}
+            p={p}
+            toggleFavorite={toggleFavorite}
+            isFavorite={favorites.includes(p.id)}
+          />
         ))}
       </main>
-      <Footer />
+      <Footer favorites={favorites} />
     </div>
   );
 }
