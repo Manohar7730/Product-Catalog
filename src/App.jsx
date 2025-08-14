@@ -9,6 +9,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectCategory, setSelectCategory] = useState("");
+  const [sortPrice, setSortPrice] = useState("");
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
@@ -33,6 +34,12 @@ export default function App() {
     return matchedSearch && matchedFilter;
   });
 
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortPrice === "lowToHigh") return a.price - b.price;
+    if (sortPrice === "highToLow") return b.price - a.price;
+    return 0;
+  });
+
   if (loading) return <p>Loading products...</p>;
 
   return (
@@ -42,9 +49,11 @@ export default function App() {
         selectCategory={selectCategory}
         setSearchTerm={setSearchTerm}
         setSelectCategory={setSelectCategory}
+        sortPrice={sortPrice}
+        setSortPrice={setSortPrice}
       />
       <main>
-        {filteredProducts.map((p) => (
+        {sortedProducts.map((p) => (
           <ProductGrid key={p.id} p={p} />
         ))}
       </main>

@@ -2,7 +2,7 @@ import React from "react";
 import "../styles/header.css";
 
 export default function Header(props) {
-  const { searchTerm, setSearchTerm, selectCategory, setSelectCategory } =
+  const { searchTerm, setSearchTerm, selectCategory, setSelectCategory,sortPrice,setSortPrice } =
     props;
   return (
     <header id="header">
@@ -26,6 +26,16 @@ export default function Header(props) {
           <option value="men's clothing">Men's Clothing</option>
           <option value="jewelery">Jewelry</option>
           <option value="women's clothing">Women's Clothing</option>
+        </select>
+        <select
+          name="price"
+          id="price-sort"
+          value={sortPrice}
+          onChange={(e) => setSortPrice(e.target.value)}
+        >
+          <option value="">Price Sort</option>
+          <option value="lowToHigh">Low to High</option>
+          <option value="highToLow">High to Low</option>
         </select>
       </div>
     </header>
